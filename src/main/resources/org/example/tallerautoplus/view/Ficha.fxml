@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.tallerautoplus.Controller.FichaController">
+    <stylesheets>
+        <URL value="@../CSs/Estilo.css" />
+    </stylesheets>
+
+    <top>
+        <HBox styleClass="cabecera" spacing="15">
+            <children>
+                <ImageView fitHeight="64.0" preserveRatio="true">
+                    <image>
+                        <Image url="@../img/LogoTaller.png" />
+                    </image>
+                </ImageView>
+                <Label text="Taller AutoPlus - Ficha de vehículo" styleClass="titulo-app" />
+                <Label fx:id="lblAlumno" text="Daniel Molina Ruiz" styleClass="subtitulo" />
+            </children>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15" />
+            </padding>
+            <children>
+                <Label fx:id="lblDatosVehiculo" text="Datos del vehículo" styleClass="subtitulo" />
+
+                <TableView fx:id="tablaReparaciones">
+                    <columns>
+                        <TableColumn fx:id="colFecha" text="Fecha" />
+                        <TableColumn fx:id="colMotivo" text="Motivo" />
+                        <TableColumn fx:id="colImporte" text="Importe" />
+                    </columns>
+                </TableView>
+
+                <Label text="Nueva reparación" styleClass="subtitulo" />
+                <HBox spacing="10">
+                    <children>
+                        <DatePicker fx:id="dpFechaReparacion" />
+                        <TextField fx:id="txtMotivo" />
+                        <TextField fx:id="txtImporte" />
+                        <Button text="Registrar" onAction="#registrarReparacion" styleClass="boton-destacado" />
+                    </children>
+                </HBox>
+
+                <HBox spacing="20" styleClass="panel-resumen">
+                    <children>
+                        <Label fx:id="lblNumReparaciones" text="Número de reparaciones: 0" />
+                        <Label fx:id="lblCosteTotal" text="Coste total: 0.00 €" />
+                    </children>
+                </HBox>
+
+                <Button text="Cerrar" onAction="#cerrar" styleClass="boton-principal" />
+            </children>
+        </VBox>
+    </center>
+</BorderPane>
