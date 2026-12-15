@@ -1,4 +1,5 @@
-# los deplegables en video no se muestran pero funcionan.
+# los deplegables en video no se muestran pero funcionan
+
 # TallerAutoPlus
 
 Aplicación de escritorio para la gestión de un taller de vehículos. Permite consultar el listado de vehículos, filtrar por matrícula y tipo, dar de alta nuevos vehículos, consultar su ficha y registrar reparaciones.
